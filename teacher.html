@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>杨震（水哥）· 高中数学名师</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            min-height: 100vh;
+            padding: 15px;
+            color: #333;
+        }
+        .container {
+            max-width: 500px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        .header {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 30px 20px;
+            text-align: center;
+        }
+        .avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            border: 4px solid white;
+            margin: 0 auto 15px;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 45px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            overflow: hidden;
+        }
+        .avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .name {
+            font-size: 30px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        .nickname {
+            font-size: 16px;
+            opacity: 0.9;
+            margin-bottom: 8px;
+            letter-spacing: 2px;
+        }
+        .title {
+            font-size: 15px;
+            opacity: 0.9;
+            margin-bottom: 12px;
+            font-weight: 300;
+        }
+        .tags {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-top: 10px;
+        }
+        .tag {
+            background: rgba(255,255,255,0.2);
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 12px;
+            backdrop-filter: blur(10px);
+        }
+        .content {
+            padding: 20px;
+        }
+        .section {
+            margin-bottom: 25px;
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 20px;
+            border: 1px solid #e9ecef;
+        }
+        .section-title {
+            font-size: 20px;
+            font-weight: bold;
+            color: #1e3c72;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .section-title::before {
+            content: '';
+            width: 4px;
+            height: 20px;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            border-radius: 2px;
+        }
+        .intro-text {
+            line-height: 1.8;
+            color: #555;
+            font-size: 15px;
+        }
+        .honor-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        .honor-item {
+            background: white;
+            padding: 16px 10px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            font-weight: bold;
+            color: #1e3c72;
+            font-size: 16px;
+        }
+        /* 海报展示区 */
+        .poster-display {
+            width: 100%;
+            border-radius: 10px;
+            overflow: hidden;
+            background: #fff;
+            margin-top: 15px;
+        }
+        .poster-display img {
+            width: 100%;
+            display: block;
+            border-radius: 10px;
+        }
+        /* 手风琴 */
+        .accordion {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .accordion-item {
+            border-radius: 10px;
+            overflow: hidden;
+            background: white;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+        .accordion-header {
+            padding: 15px;
+            background: #f0f2f5;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            font-weight: bold;
+            color: #1e3c72;
+            user-select: none;
+            transition: background 0.2s;
+        }
+        .accordion-header:hover {
+            background: #e2e6ea;
+        }
+        .accordion-arrow {
+            transition: transform 0.3s;
+            font-size: 12px;
+        }
+        .accordion-item.active .accordion-arrow {
+            transform: rotate(180deg);
+        }
+        .accordion-body {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+            background: white;
+        }
+        .accordion-item.active .accordion-body {
+            max-height: 300px;
+        }
+        .poster-link-list {
+            display: flex;
+            flex-direction: column;
+            padding: 5px 0;
+        }
+        .poster-link {
+            padding: 12px 20px;
+            text-decoration: none;
+            color: #333;
+            border-bottom: 1px solid #f0f0f0;
+            transition: background 0.2s;
+            font-size: 15px;
+            display: block;
+            cursor: pointer;
+        }
+        .poster-link:last-child {
+            border-bottom: none;
+        }
+        .poster-link:hover {
+            background: #f8f9fa;
+            color: #1e3c72;
+        }
+        .poster-link:active {
+            background: #e9ecef;
+        }
+        /* 课程列表 */
+        .course-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .course-item {
+            background: white;
+            padding: 14px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            font-size: 14px;
+            color: #333;
+            line-height: 1.5;
+        }
+        .course-name {
+            font-weight: bold;
+            margin-bottom: 4px;
+        }
+        .course-detail {
+            font-size: 13px;
+            color: #666;
+        }
+        /* 赠送海报网格 */
+        .gift-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+        .gift-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            transition: transform 0.2s;
+        }
+        .gift-card:hover {
+            transform: translateY(-3px);
+        }
+        .gift-img {
+            width: 100%;
+            height: 180px;
+            overflow: hidden;
+        }
+        .gift-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .gift-info {
+            padding: 10px 12px;
+        }
+        .gift-title {
+            font-weight: bold;
+            font-size: 14px;
+            color: #333;
+            margin-bottom: 4px;
+        }
+        .slogan-btn {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            text-align: center;
+            border-radius: 25px;
+            font-size: 18px;
+            font-weight: bold;
+            margin: 20px 0;
+            box-shadow: 0 5px 15px rgba(30, 60, 114, 0.4);
+        }
+        .footer {
+            text-align: center;
+            padding: 20px;
+            color: #999;
+            font-size: 12px;
+            background: #f8f9fa;
+        }
+        /* 图片放大灯箱 */
+        .lightbox {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.9);
+            z-index: 9999;
+            justify-content: center;
+            align-items: center;
+        }
+        .lightbox.show {
+            display: flex;
+        }
+        .lightbox img {
+            max-width: 90%;
+            max-height: 90%;
+            object-fit: contain;
+            cursor: pointer;
+        }
+        @media (max-width: 400px) {
+            .honor-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            .gift-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="avatar">
+                <img src="touxiang.jpg" alt="杨震老师头像">
+            </div>
+            <div class="name">杨震</div>
+            <div class="nickname">（水哥）</div>
+            <div class="title">高途高中数学学科负责人</div>
+            <div class="tags">
+                <span class="tag">🎓 中科大学士</span>
+                <span class="tag">🎓 西安交大硕士</span>
+                <span class="tag">📖 教材主编</span>
+                <span class="tag">🏆 高考名师</span>
+            </div>
+        </div>
+
+        <div class="content">
+            <!-- 一、个人介绍 -->
+            <div class="section">
+                <div class="section-title">👤 个人介绍</div>
+                <div class="intro-text">
+                    <p><strong>杨震（水哥）</strong>，高途高中数学学科负责人。</p>
+                    <p style="margin-top: 10px;">🏫 <strong>学历背景：</strong>中国科学技术大学学士，西安交通大学硕士。扎实的学术功底，让他对高中数学的底层逻辑了如指掌。</p>
+                    <p style="margin-top: 10px;">👨‍🏫 <strong>教学经历：</strong>曾任知名教育机构优秀教师，深耕高考数学教学多年，教龄超12年。</p>
+                    <p style="margin-top: 10px;">📚 <strong>教研成果：</strong>曾主编出版多部高考复习辅导教材，主编图书13本。</p>
+                    <p style="margin-top: 10px;">💡 <strong>教学风格：</strong>幽默风趣，逻辑清晰，被学生亲切称为“水哥”。</p>
+                </div>
+                <div class="honor-grid">
+                    <div class="honor-item">高途数学学科负责人</div>
+                    <div class="honor-item">高途年度功勋教师</div>
+                </div>
+            </div>
+
+            <!-- 二、试听课海报（点击课题切换海报，点击海报可放大） -->
+            <div class="section">
+                <div class="section-title">🎥 试听课海报</div>
+                <p style="font-size: 13px; color: #888; margin-bottom: 12px;">点击课题查看对应试听海报</p>
+                <div class="accordion">
+                    <div class="accordion-item">
+                        <div class="accordion-header" onclick="toggleAccordion(this)">
+                            <span>📘 中考阶段</span>
+                            <span class="accordion-arrow">▼</span>
+                        </div>
+                        <div class="accordion-body">
+                            <div class="poster-link-list">
+                                <a class="poster-link" onclick="showPoster('p1.jpg', '数与式的运算')">📐 数与式的运算</a>
+                                <a class="poster-link" onclick="showPoster('p2.png', '距离最值问题')">📏 距离最值问题</a>
+                                <a class="poster-link" onclick="showPoster('p3.jpg', '将军饮马问题')">🐴 将军饮马问题</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <div class="accordion-header" onclick="toggleAccordion(this)">
+                            <span>🚀 初三升高一</span>
+                            <span class="accordion-arrow">▼</span>
+                        </div>
+                        <div class="accordion-body">
+                            <div class="poster-link-list">
+                                <a class="poster-link" onclick="showPoster('p4.png', '二次函数压轴及易错点')">📈 二次函数压轴及易错点</a>
+                                <a class="poster-link" onclick="showPoster('p5.png', '反比例函数压轴强技巧')">📉 反比例函数压轴强技巧</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- 海报展示区，初始为自我介绍海报 post.png -->
+                <div class="poster-display" id="posterDisplay">
+                    <img src="post.png" alt="自我介绍海报" id="posterImage">
+                </div>
+                <p id="currentPosterTitle" style="margin-top: 8px; font-size: 13px; color: #1e3c72; text-align: center; font-weight: bold;">
+                    自我介绍
+                </p>
+            </div>
+
+            <!-- 三、精品课程表（无价格） -->
+            <div class="section">
+                <div class="section-title">📚 精品课程表</div>
+                <div class="course-list">
+                    <div class="course-item">
+                        <div class="course-name">【2026暑秋】高一数学目标一本班1期</div>
+                        <div class="course-detail">7月7-7月15，9月6-12月27（周日）共8+16节课</div>
+                    </div>
+                    <div class="course-item">
+                        <div class="course-name">【2026暑秋】高一数学目标一本班2期</div>
+                        <div class="course-detail">7月28-8月5，9月6-12月27（周日）共8+16节课</div>
+                    </div>
+                    <div class="course-item">
+                        <div class="course-name">【2026暑秋】高一数学目标一本班3期</div>
+                        <div class="course-detail">8月11-8月19，9月6-12月27（周日）共8+16节课</div>
+                    </div>
+                    <div class="course-item">
+                        <div class="course-name">【2026暑秋】高一数学目标双一流班1期</div>
+                        <div class="course-detail">7月7-7月15，9月6-12月26（周六）共8+16节课</div>
+                    </div>
+                    <div class="course-item">
+                        <div class="course-name">【2026暑秋】高一数学目标双一流班2期</div>
+                        <div class="course-detail">7月28-8月5，9月6-12月26（周六）共8+16节课</div>
+                    </div>
+                    <div class="course-item">
+                        <div class="course-name">【2026暑秋】高一数学目标双一流班3期</div>
+                        <div class="course-detail">8月11-8月19，9月6-12月26（周六）共8+16节课</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 四、水哥独家赠送 -->
+            <div class="section">
+                <div class="section-title">🎁 水哥独家赠送</div>
+                <div class="gift-grid">
+                    <div class="gift-card">
+                        <div class="gift-img"><img src="z1.jpg" alt="甄选赠送"></div>
+                        <div class="gift-info"><div class="gift-title">甄选赠送</div></div>
+                    </div>
+                    <div class="gift-card">
+                        <div class="gift-img"><img src="z2.jpg" alt="伴学邪修课"></div>
+                        <div class="gift-info"><div class="gift-title">伴学邪修课</div></div>
+                    </div>
+                    <div class="gift-card">
+                        <div class="gift-img"><img src="z3.jpg" alt="课程随用"></div>
+                        <div class="gift-info"><div class="gift-title">课程随用</div></div>
+                    </div>
+                    <div class="gift-card">
+                        <div class="gift-img"><img src="z4.jpg" alt="邪修宝典"></div>
+                        <div class="gift-info"><div class="gift-title">邪修宝典</div></div>
+                    </div>
+                    <div class="gift-card">
+                        <div class="gift-img"><img src="z5.jpg" alt="暑假礼包"></div>
+                        <div class="gift-info"><div class="gift-title">暑假礼包</div></div>
+                    </div>
+                    <div class="gift-card">
+                        <div class="gift-img"><img src="z6.jpg" alt="秋假礼包"></div>
+                        <div class="gift-info"><div class="gift-title">秋假礼包</div></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 水哥口号 -->
+            <div class="slogan-btn">数学第一名，越学越水灵</div>
+        </div>
+
+        <div class="footer">
+            © 2025 杨震（水哥）· 高途高中数学
+        </div>
+    </div>
+
+    <!-- 图片放大灯箱 -->
+    <div class="lightbox" id="lightbox">
+        <img src="" alt="放大图片" id="lightboxImg">
+    </div>
+
+    <script>
+        // 手风琴切换
+        function toggleAccordion(header) {
+            const item = header.parentElement;
+            const allItems = document.querySelectorAll('.accordion-item');
+            allItems.forEach(el => {
+                if (el !== item) el.classList.remove('active');
+            });
+            item.classList.toggle('active');
+        }
+
+        // 切换海报
+        function showPoster(imageFile, title) {
+            document.getElementById('posterImage').src = imageFile;
+            document.getElementById('currentPosterTitle').textContent = title;
+        }
+
+        // 图片点击放大功能
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = document.getElementById('lightboxImg');
+
+        // 给页面中所有 img 标签添加点击事件（事件委托）
+        document.addEventListener('click', function(e) {
+            if (e.target.tagName === 'IMG' && !e.target.closest('#lightbox')) {
+                lightboxImg.src = e.target.src;
+                lightbox.classList.add('show');
+            }
+        });
+
+        // 点击灯箱关闭（点击背景或图片本身都可关闭）
+        lightbox.addEventListener('click', function() {
+            lightbox.classList.remove('show');
+        });
+
+        // 默认展开第一个手风琴
+        window.addEventListener('DOMContentLoaded', function() {
+            const firstHeader = document.querySelector('.accordion-header');
+            if (firstHeader) {
+                firstHeader.parentElement.classList.add('active');
+            }
+        });
+    </script>
+</body>
+</html>
